@@ -1,0 +1,30 @@
+[
+  {
+    "id": "hawas-ice",
+    "prompt": "Use case: product-mockup. Asset type: portrait ecommerce product photograph, 1024x1280 composition. Reference image: use the supplied four-bottle image for exact product identity, proportions, colors, cap design and label placement. Subject: ONLY the LEFTMOST bottle: Rasasi HAWAS For Him ICE. Rounded rectangular glass bottle, smoky grey shoulders fading to deep blue base, ornate textured silver cylindrical cap, white lettering. Create a polished three-quarter front view, camera at bottle mid-height with a subtle view of its right side. One complete bottle centered, fully visible with generous 15% margin and no cropping. Scene: warm ivory seamless backdrop and pale limestone plinth, gentle warm side light, realistic glass reflections, soft contact shadow, luxury editorial photography matching the reference. Keep product upright and label readable. No other bottles, no captions, no added graphic text, no invented packaging. Preserve the reference bottle shape and brand details.",
+    "tool": "built-in image_gen",
+    "reference": "public/images/hero-fragrance-still-life.png",
+    "output": "public/images/products/hawas-ice.webp"
+  },
+  {
+    "id": "hawas-diva",
+    "prompt": "Use case: product-mockup. Asset type: portrait ecommerce product photograph, 1024x1280 composition. Reference image: use the supplied four-bottle image for exact product identity, proportions, colors, cap design and label placement. Subject: ONLY the SECOND bottle: Rasasi HAWAS For Her DIVA. Rounded rectangular deep magenta ruby glass bottle, ornate textured gold cylindrical cap, gold lettering. Create a polished three-quarter front view, camera at bottle mid-height with a subtle view of its right side. One complete bottle centered, fully visible with generous 15% margin and no cropping. Scene: warm ivory seamless backdrop and pale limestone plinth, gentle warm side light, realistic glass reflections, soft contact shadow, luxury editorial photography matching the reference. Keep product upright and label readable. No other bottles, no captions, no added graphic text, no invented packaging. Preserve the reference bottle shape and brand details.",
+    "tool": "built-in image_gen",
+    "reference": "public/images/hero-fragrance-still-life.png",
+    "output": "public/images/products/hawas-diva.webp"
+  },
+  {
+    "id": "khamrah",
+    "prompt": "Use case: product-mockup. Asset type: portrait ecommerce product photograph, 1024x1280 composition. Reference image: use the supplied four-bottle image for exact product identity, proportions, colors, cap design and label placement. Subject: ONLY the THIRD bottle: Lattafa KHAMRAH. Squared heavy cut-crystal glass bottle with amber liquid, large transparent faceted rectangular cap, small rectangular gold front label. Create a polished three-quarter front view, camera at bottle mid-height with a subtle view of its right side. One complete bottle centered, fully visible with generous 15% margin and no cropping. Scene: warm ivory seamless backdrop and pale limestone plinth, gentle warm side light, realistic glass reflections, soft contact shadow, luxury editorial photography matching the reference. Keep product upright and label readable. No other bottles, no captions, no added graphic text, no invented packaging. Preserve the reference bottle shape and brand details.",
+    "tool": "built-in image_gen",
+    "reference": "public/images/hero-fragrance-still-life.png",
+    "output": "public/images/products/khamrah.webp"
+  },
+  {
+    "id": "odyssey-marshmallow",
+    "prompt": "Use case: product-mockup. Asset type: portrait ecommerce product photograph, 1024x1280 composition. Reference image: use the supplied four-bottle image for exact product identity, proportions, colors, cap design and label placement. Subject: ONLY the RIGHTMOST bottle: Armaf ODYSSEY MARSHMALLOW. Pastel mint and pale yellow cylindrical bottle with round panels, mint chunky cap and side handle, yellow front band with black name. Create a polished three-quarter front view, camera at bottle mid-height with a subtle view of its right side. One complete bottle centered, fully visible with generous 15% margin and no cropping. Scene: warm ivory seamless backdrop and pale limestone plinth, gentle warm side light, realistic glass reflections, soft contact shadow, luxury editorial photography matching the reference. Keep product upright and label readable. No other bottles, no captions, no added graphic text, no invented packaging. Preserve the reference bottle shape and brand details.",
+    "tool": "built-in image_gen",
+    "reference": "public/images/hero-fragrance-still-life.png",
+    "output": "public/images/products/odyssey-marshmallow.webp"
+  }
+]

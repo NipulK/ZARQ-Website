@@ -11,15 +11,17 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). Run `npm run typecheck` and `npm run build` to validate the app.
 
-## Demonstration data
+## Product collection
 
-The catalog in `lib/products.ts` is sample inventory and sample pricing in LKR. Replace it with confirmed product, size, price, image, and availability data before taking orders.
+The confirmed range is Rasasi Hawas Ice, Rasasi Hawas Diva, Lattafa Khamrah, and Armaf Odyssey Marshmallow. Product notes, descriptions, imagery and collection filters live in `lib/products.ts`.
 
-The product catalog is kept behind a typed data module so it can later be replaced with a Supabase-backed repository without coupling the storefront components to database details. Cart and wishlist state currently live in the browser session.
+Selling sizes, selling format (decants or full bottles), prices and availability have not been supplied. Each product therefore has an empty `sizes` array and displays “Enquire for price” with scent details and wishlist support. No sample price is presented as a real price. Add confirmed `{ ml, price }` entries to enable the existing size selection and cart controls. Confirm the selling format and update the size labels before enabling purchases. Price sorting stays disabled until prices exist.
+
+Angled product images are illustrative AI-generated views based on the owner's supplied hero artwork. Generation prompts and source references are recorded in `docs/product-content-sources.md` and `docs/product-image-prompts.json`. Replace these with verified product photographs when available.
 
 ## WhatsApp ordering
 
-Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_WHATSAPP_NUMBER` to the ZARQ order number using the international country code and digits only (for example, `94...`). The cart creates a prefilled WhatsApp order message with selected scents, decant sizes, quantities, and the sample subtotal. Configure the actual business number and confirm checkout/shipping rules before launch.
+Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_WHATSAPP_NUMBER` to the ZARQ order number using the international country code and digits only (for example, `94...`). The cart creates a prefilled WhatsApp order message with selected scents, sizes, quantities, and the subtotal once prices are configured. Configure the actual business number and confirm checkout/shipping rules before launch.
 
 ## Brand assets
 
