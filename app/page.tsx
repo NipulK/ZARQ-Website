@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { useMemo, useState } from "react";
-import { brands, collections, products, type FragranceProduct } from "@/lib/products";
+import { brands, collections, products, scentFamilies, type FragranceProduct } from "@/lib/products";
 import { createWhatsAppOrderUrl } from "@/lib/checkout";
 
 type CartLine = {
@@ -82,7 +82,7 @@ function ProductCard({
   wished: boolean;
   onWish: (id: string) => void;
 }) {
-  const [size, setSize] = useState(product.sizes[1]);
+  const [size, setSize] = useState(product.sizes[1] ?? product.sizes[0]);
   return (
     <article className="product-card group min-w-0">
       <div className="relative aspect-[0.84] overflow-hidden bg-[#eee8df]">
@@ -108,12 +108,12 @@ function ProductCard({
       </div>
       <div className="pt-4">
         <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-black/45">{product.brand}</p>
-        <div className="mt-1 flex items-start justify-between gap-2">
+        <div className="mt-1 flex flex-col items-start gap-1 sm:flex-row sm:justify-between sm:gap-2">
           <h3 className="serif text-[22px] leading-tight">{product.name}</h3>
-          <p className="whitespace-nowrap pt-1 text-[11px] font-medium">{lkr(size.price)}</p>
+          <p className="whitespace-nowrap pt-1 text-[11px] font-medium">{size ? lkr(size.price) : "Enquire for price"}</p>
         </div>
         <p className="mt-1.5 text-[10px] text-black/50">{product.notes}</p>
-        <div className="mt-4 flex items-center gap-2">
+        {size ? <div className="mt-4 flex items-center gap-2">
           <label className="sr-only" htmlFor={`size-${product.id}`}>Decant size</label>
           <div className="relative flex-1">
             <select
@@ -140,7 +140,16 @@ function ProductCard({
           >
             <ShoppingBag size={15} strokeWidth={1.5} />
           </button>
-        </div>
+        </div> : (
+          <details className="mt-4 border-t border-black/10 pt-3">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-[9px] font-semibold uppercase tracking-[0.12em] hover:text-zarq-gold">
+              Scent notes & details <ChevronDown size={13} className="shrink-0" />
+            </summary>
+            <p className="mt-3 text-[11px] leading-6 text-black/60">{product.description}</p>
+            <p className="mt-2 text-[9px] leading-5 text-zarq-gold">{product.wear}</p>
+            <p className="mt-3 text-[9px] leading-5 text-black/50">Selling sizes and prices will be shared soon. Save this fragrance to your wishlist to find it again.</p>
+          </details>
+        )}
       </div>
     </article>
   );
@@ -160,6 +169,16 @@ export default function Home() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
+  const selectFamily = (family: string) => {
+    setWishlistOpen(false);
+    setActiveFamily(family);
+    setActiveBrand("All brands");
+    setSearch("");
+  };
+
+  const clearFilters = () => selectFamily("All scents");
+  const hasActiveFilters = activeFamily !== "All scents" || activeBrand !== "All brands" || search.trim() !== "";
+
   const filteredProducts = useMemo(() => {
     const query = search.trim().toLowerCase();
     const filtered = products.filter((product) => {
@@ -170,8 +189,8 @@ export default function Home() {
       const matchesBrand = activeBrand === "All brands" || product.brand === activeBrand;
       return matchesSearch && matchesFamily && matchesBrand;
     });
-    if (sort === "price-low") return [...filtered].sort((a, b) => a.sizes[0].price - b.sizes[0].price);
-    if (sort === "price-high") return [...filtered].sort((a, b) => b.sizes[0].price - a.sizes[0].price);
+    if (sort === "price-low") return [...filtered].sort((a, b) => (a.sizes[0]?.price ?? Infinity) - (b.sizes[0]?.price ?? Infinity));
+    if (sort === "price-high") return [...filtered].sort((a, b) => (b.sizes[0]?.price ?? Infinity) - (a.sizes[0]?.price ?? Infinity));
     return filtered;
   }, [activeBrand, activeFamily, search, sort]);
 
@@ -218,7 +237,7 @@ export default function Home() {
   return (
     <main id="top">
       <div className="bg-zarq-black px-4 py-2 text-center text-[9px] tracking-[0.1em] text-white/85 sm:text-[10px]">
-        A LITTLE LUXURY, DELIVERED ISLANDWIDE · COMPLIMENTARY DELIVERY ON ORDERS OVER LKR 15,000
+        THE ZARQ COLLECTION · RASASI · LATTAFA · ARMAF
       </div>
 
       <header className="sticky top-0 z-30 border-b border-black/[0.06] bg-zarq-ivory/95 backdrop-blur-md">
@@ -294,21 +313,21 @@ export default function Home() {
       <section className="relative min-h-[600px] overflow-hidden bg-[#efe9e0] lg:min-h-[660px]">
         <div className="mx-auto grid min-h-[600px] max-w-[1440px] grid-cols-1 lg:min-h-[660px] lg:grid-cols-[0.88fr_1.12fr]">
           <div className="relative z-10 flex flex-col justify-center px-6 pb-12 pt-16 sm:px-12 lg:px-16 lg:py-20 xl:px-24">
-            <p className="eyebrow flex items-center gap-3"><span className="h-px w-8 bg-zarq-gold" />Find your own kind of extraordinary</p>
+            <p className="eyebrow flex items-center gap-3"><span className="h-px w-8 bg-zarq-gold" />Four scents. Your signature.</p>
             <h1 className="serif mt-7 max-w-[590px] text-[58px] leading-[0.88] tracking-[-0.035em] sm:text-[76px] lg:text-[88px]">
               Luxury in
               <br />
               Every <span className="italic text-zarq-gold">Drop.</span>
             </h1>
             <p className="mt-7 max-w-[390px] text-[13px] leading-7 text-black/60 sm:text-sm">
-              The world&apos;s most beautiful fragrances, made yours. Discover your next signature scent, one considered decant at a time.
+              Fresh Hawas Ice. Expressive Hawas Diva. Warm Khamrah. Sweet Odyssey Marshmallow. Explore four fragrances with a character all their own.
             </p>
             <a href="#bestsellers" className="mt-8 inline-flex w-fit items-center gap-5 bg-zarq-black px-6 py-4 text-[9px] font-semibold uppercase tracking-[0.17em] text-white transition-colors hover:bg-zarq-gold">
               Explore collection <ArrowRight size={15} />
             </a>
             <div className="mt-12 flex items-center gap-3 text-[8px] uppercase tracking-[0.15em] text-black/45">
               <Sparkles size={14} className="text-zarq-gold" strokeWidth={1.5} />
-              Authentic fragrances. Thoughtfully decanted.
+              Fresh, floral, warm or sweet. Find your favourite.
             </div>
           </div>
           <div className="relative min-h-[340px] overflow-hidden lg:min-h-full">
@@ -320,8 +339,8 @@ export default function Home() {
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#efe9e0]/20 via-transparent to-black/10 lg:from-[#efe9e0]/10" />
             <div className="absolute bottom-7 right-6 max-w-[150px] border-l border-white/65 pl-3 text-white sm:bottom-10 sm:right-10">
-              <p className="serif text-xl">A world, in a bottle.</p>
-              <p className="mt-1 text-[8px] uppercase tracking-[0.18em] text-white/75">Curated in Colombo</p>
+              <p className="serif text-xl">Four distinct personalities.</p>
+              <p className="mt-1 text-[8px] uppercase tracking-[0.18em] text-white/75">The ZARQ collection</p>
             </div>
           </div>
         </div>
@@ -344,8 +363,7 @@ export default function Home() {
                 key={collection.title}
                 href="#bestsellers"
                 onClick={() => {
-                  setWishlistOpen(false);
-                  setActiveFamily(collection.family);
+                  selectFamily(collection.family);
                 }}
                 className={`group relative h-[300px] overflow-hidden bg-zarq-sand sm:h-[360px] ${index === 1 ? "sm:mt-8" : ""}`}
               >
@@ -365,10 +383,10 @@ export default function Home() {
       <section className="border-y border-black/[0.06] bg-[#f2eee8] px-5 py-7 sm:px-8 lg:px-14">
         <div className="mx-auto grid max-w-[1320px] grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-4">
           {[
-            ["01", "Authenticity, always", "Every fragrance is sourced with care"],
-            ["02", "Made for discovery", "Try before you invest in a full bottle"],
-            ["03", "Thoughtfully decanted", "Precise, travel-ready glass atomisers"],
-            ["04", "Sri Lankan owned", "Curated with love in Colombo"],
+            ["01", "Four distinct scents", "A focused collection, easy to explore"],
+            ["02", "Find your scent", "Fresh, floral, amber and gourmand"],
+            ["03", "Know the notes", "Discover the character of every fragrance"],
+            ["04", "Three fragrance houses", "Rasasi, Lattafa and Armaf"],
           ].map(([number, title, copy]) => (
             <div key={number} className="flex gap-3">
               <span className="serif text-xl text-zarq-gold">{number}</span>
@@ -385,25 +403,28 @@ export default function Home() {
         <div className="mx-auto max-w-[1320px]">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeading
-              eyebrow={wishlistOpen ? "Saved just for you" : "The ones you come back to"}
-              title={wishlistOpen ? "Your wishlist." : "Considered favourites."}
-              description={wishlistOpen ? "The scents you have saved for a little later." : "A few of the fragrances our community can’t stop wearing."}
+              eyebrow={wishlistOpen ? "Saved just for you" : "Meet the collection"}
+              title={wishlistOpen ? "Your wishlist." : "Four ways to make it yours."}
+              description={wishlistOpen ? "The scents you have saved for a little later." : "Discover the notes, mood and character of each fragrance. Selling sizes and prices will be shared soon."}
             />
             {wishlistOpen && (
               <button onClick={() => setWishlistOpen(false)} className="w-fit text-[9px] font-semibold uppercase tracking-[0.15em] underline underline-offset-4">Back to collection</button>
             )}
           </div>
           <div className="mt-8 flex flex-col gap-4 border-y border-black/10 py-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex gap-2 overflow-x-auto no-scrollbar">
-              {["All scents", "Fresh", "Floral", "Woody", "Amber", "Oud"].map((family) => (
+            <div role="group" aria-label="Filter by scent family" className="flex gap-2 overflow-x-auto no-scrollbar">
+              {scentFamilies.map((family) => (
                 <button
                   key={family}
-                  onClick={() => { setWishlistOpen(false); setActiveFamily(family); }}
+                  type="button"
+                  aria-pressed={activeFamily === family && !wishlistOpen}
+                  aria-controls="fragrance-results"
+                  onClick={() => selectFamily(family)}
                   className={`whitespace-nowrap px-4 py-2 text-[9px] uppercase tracking-[0.13em] transition-colors ${
                     activeFamily === family && !wishlistOpen ? "bg-zarq-black text-white" : "border border-black/10 text-black/60 hover:border-zarq-gold"
                   }`}
                 >
-                  {family}
+                  {family} ({family === "All scents" ? products.length : products.filter((product) => product.family === family).length})
                 </button>
               ))}
             </div>
@@ -420,22 +441,32 @@ export default function Home() {
                 />
               </label>
               <label className="sr-only" htmlFor="brand-filter">Filter by brand</label>
-              <select id="brand-filter" value={activeBrand} onChange={(event) => setActiveBrand(event.target.value)} className="h-9 max-w-[145px] border border-black/10 bg-transparent px-2 text-[9px] outline-none focus:border-zarq-gold">
+              <select id="brand-filter" value={activeBrand} onChange={(event) => { setWishlistOpen(false); setActiveBrand(event.target.value); }} className="h-9 max-w-[145px] border border-black/10 bg-transparent px-2 text-[9px] outline-none focus:border-zarq-gold">
                 {["All brands", ...Array.from(new Set(products.map((product) => product.brand)))].map((brand) => <option key={brand}>{brand}</option>)}
               </select>
               <label className="sr-only" htmlFor="product-sort">Sort products</label>
               <select id="product-sort" value={sort} onChange={(event) => setSort(event.target.value)} className="h-9 border border-black/10 bg-transparent px-2 text-[9px] outline-none focus:border-zarq-gold">
                 <option value="featured">Featured</option>
-                <option value="price-low">Price: low to high</option>
-                <option value="price-high">Price: high to low</option>
+                <option disabled={!products.some((product) => product.sizes.length)} value="price-low">Price: low to high</option>
+                <option disabled={!products.some((product) => product.sizes.length)} value="price-high">Price: high to low</option>
               </select>
             </div>
           </div>
+          <div className="mt-4 flex items-center justify-between gap-4">
+            <p role="status" className="text-[10px] text-black/50">
+              {displayProducts.length} {displayProducts.length === 1 ? "fragrance" : "fragrances"}{wishlistOpen ? " saved" : activeFamily !== "All scents" ? ` in ${activeFamily}` : " found"}
+            </p>
+            {!wishlistOpen && hasActiveFilters && (
+              <button type="button" onClick={clearFilters} className="text-[9px] font-semibold uppercase tracking-[0.12em] underline underline-offset-4">Clear filters</button>
+            )}
+          </div>
+          <div id="fragrance-results">
           {displayProducts.length ? (
             <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-6">
               {displayProducts.map((product) => (
                 <ProductCard key={product.id} product={product} onAdd={addToCart} wished={wishes.includes(product.id)} onWish={toggleWish} />
               ))}
+              <p className="col-span-full text-[9px] text-black/40">Styled product illustrations.</p>
             </div>
           ) : (
             <div className="py-20 text-center">
@@ -444,14 +475,15 @@ export default function Home() {
               {wishlistOpen && <button onClick={() => setWishlistOpen(false)} className="mt-5 text-[9px] font-semibold uppercase tracking-[0.15em] underline underline-offset-4">Explore fragrances</button>}
             </div>
           )}
+          </div>
         </div>
       </section>
 
       <section className="bg-zarq-black px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-14">
         <div className="mx-auto flex max-w-[1320px] flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="eyebrow">The art of a good first impression</p>
-            <h2 className="serif mt-3 max-w-[590px] text-4xl leading-[1.02] sm:text-5xl">Big fragrance energy.<br /><span className="italic text-zarq-champagne">Small bottle commitment.</span></h2>
+            <p className="eyebrow">A fragrance for every mood</p>
+            <h2 className="serif mt-3 max-w-[590px] text-4xl leading-[1.02] sm:text-5xl">Bright days. Warm evenings.<br /><span className="italic text-zarq-champagne">Find your signature.</span></h2>
           </div>
           <a href="#bestsellers" className="inline-flex w-fit items-center gap-5 border border-white/35 px-6 py-4 text-[9px] font-semibold uppercase tracking-[0.17em] transition-colors hover:border-zarq-gold hover:bg-zarq-gold">
             Find your next scent <ArrowRight size={15} />
@@ -461,7 +493,7 @@ export default function Home() {
 
       <section id="brands" className="px-5 py-16 sm:px-8 lg:px-14">
         <div className="mx-auto max-w-[1320px] text-center">
-          <p className="eyebrow">The houses we love</p>
+          <p className="eyebrow">The houses in our collection</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-6 sm:gap-x-16">
             {brands.map((brand, index) => (
               <span key={brand} className={`text-center text-[9px] font-semibold tracking-[0.16em] sm:text-[10px] ${index % 2 ? "text-black/45" : "text-black/65"}`}>{brand}</span>
@@ -472,12 +504,12 @@ export default function Home() {
 
       <section id="about" className="grid bg-[#efe9e0] md:grid-cols-2">
         <div className="relative min-h-[320px] overflow-hidden md:min-h-[420px]">
-          <img src="https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=1200&q=85" alt="Beautifully arranged fragrance bottles" className="absolute inset-0 h-full w-full object-cover" />
+          <img src="/images/hero-perfume-quartet.png" alt="The ZARQ range: Hawas Ice, Hawas Diva, Khamrah and Odyssey Marshmallow" className="absolute inset-0 h-full w-full object-cover" />
         </div>
         <div className="flex flex-col justify-center px-7 py-14 sm:px-12 lg:px-20">
-          <SectionHeading eyebrow="A more personal kind of luxury" title="A little goes a long way." />
+          <SectionHeading eyebrow="A small collection. Plenty of character." title="Your scent, your story." />
           <p className="mt-5 max-w-[430px] text-[12px] leading-7 text-black/60">
-            ZARQ is for the curious nose. We bring the world&apos;s most coveted fragrances a little closer, with authentic decants that let you explore, live in a scent, and make it your own.
+            ZARQ brings together four distinctive fragrances from Rasasi, Lattafa and Armaf. From the crisp freshness of Hawas Ice and the fruity florals of Hawas Diva to the spiced warmth of Khamrah and the creamy sweetness of Odyssey Marshmallow, there is a different mood to discover in every bottle.
           </p>
           <a href="#bestsellers" className="group mt-7 inline-flex w-fit items-center gap-3 text-[9px] font-semibold uppercase tracking-[0.15em]">
             Get to know your next scent <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
@@ -489,8 +521,8 @@ export default function Home() {
         <div className="mx-auto flex max-w-[1320px] flex-col justify-between gap-8 border-b border-black/10 pb-12 md:flex-row md:items-end">
           <div className="max-w-[460px]">
             <p className="eyebrow">A note from us</p>
-            <h2 className="serif mt-3 text-4xl">A little more lovely in your inbox.</h2>
-            <p className="mt-3 text-xs leading-6 text-black/55">New arrivals, scent notes and small pleasures. Only when we have something worth sharing.</p>
+            <h2 className="serif mt-3 text-4xl">Stay close to your next scent.</h2>
+            <p className="mt-3 text-xs leading-6 text-black/55">Follow the collection for fragrance notes and future updates on sizes and pricing.</p>
           </div>
           <form
             onSubmit={(event) => {
@@ -512,7 +544,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-[1320px] gap-9 border-b border-white/15 pb-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Logo light />
-            <p className="mt-5 max-w-[245px] text-[10px] leading-6 text-white/55">Considered fragrances for those who like to leave a little something behind.</p>
+            <p className="mt-5 max-w-[245px] text-[10px] leading-6 text-white/55">Hawas Ice, Hawas Diva, Khamrah and Odyssey Marshmallow. Four fragrances, chosen for their distinct character.</p>
           </div>
           <div>
             <p className="text-[9px] font-semibold uppercase tracking-[0.17em] text-zarq-champagne">Explore</p>
@@ -534,7 +566,7 @@ export default function Home() {
         </div>
         <div className="mx-auto flex max-w-[1320px] flex-col justify-between gap-2 pt-5 text-[8px] tracking-[0.08em] text-white/40 sm:flex-row">
           <span>© 2026 ZARQ. All rights reserved.</span>
-          <span>Prices shown in LKR · Demonstration inventory and pricing</span>
+          <span>Rasasi · Lattafa · Armaf · Sizes and pricing coming soon</span>
         </div>
       </footer>
 

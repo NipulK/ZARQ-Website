@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "ZARQ — The Art of Fragrance",
   description:
-    "Discover your next signature scent. Explore authentic luxury fragrances in beautifully considered decant sizes.",
+    "Explore Hawas Ice and Hawas Diva by Rasasi, Khamrah by Lattafa, and Odyssey Marshmallow by Armaf. Discover your signature scent with ZARQ.",
 };
 
 export default function RootLayout({
