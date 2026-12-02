@@ -412,7 +412,7 @@ export default function Home() {
             )}
           </div>
           <div className="mt-8 flex flex-col gap-4 border-y border-black/10 py-4 lg:flex-row lg:items-center lg:justify-between">
-            <div role="group" aria-label="Filter by scent family" className="flex gap-2 overflow-x-auto no-scrollbar">
+            <div role="group" aria-label="Filter by scent family" className="flex min-w-0 gap-2 overflow-x-auto pb-1 lg:flex-1">
               {scentFamilies.map((family) => (
                 <button
                   key={family}
@@ -420,7 +420,7 @@ export default function Home() {
                   aria-pressed={activeFamily === family && !wishlistOpen}
                   aria-controls="fragrance-results"
                   onClick={() => selectFamily(family)}
-                  className={`whitespace-nowrap px-4 py-2 text-[9px] uppercase tracking-[0.13em] transition-colors ${
+                  className={`shrink-0 whitespace-nowrap px-4 py-2 text-[9px] uppercase tracking-[0.13em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zarq-gold ${
                     activeFamily === family && !wishlistOpen ? "bg-zarq-black text-white" : "border border-black/10 text-black/60 hover:border-zarq-gold"
                   }`}
                 >
@@ -428,8 +428,8 @@ export default function Home() {
                 </button>
               ))}
             </div>
-            <div className="flex gap-2">
-              <label className="relative flex-1 lg:w-[200px]">
+            <div className="flex min-w-0 flex-wrap gap-2 lg:shrink-0">
+              <label className="relative min-w-[140px] flex-1 lg:w-[200px]">
                 <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-black/40" />
                 <input
                   id="product-search"
