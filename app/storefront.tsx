@@ -90,13 +90,15 @@ function ProductCard({
   return (
     <article className="product-card group min-w-0">
       <div className="relative aspect-[0.84] overflow-hidden bg-[#eee8df]">
+        <a href={`/products/${product.id}`} aria-label={`View ${product.name} details`} className="block h-full w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-zarq-gold">
         <img
           src={product.image}
           alt={`${product.name} by ${product.brand}`}
           className="product-image h-full w-full object-cover"
         />
+        </a>
         {product.badge && (
-          <span className="absolute left-3 top-3 bg-[#faf9f6]/90 px-2.5 py-1.5 text-[8px] font-semibold tracking-[0.16em]">
+          <span className="pointer-events-none absolute left-3 top-3 bg-[#faf9f6]/90 px-2.5 py-1.5 text-[8px] font-semibold tracking-[0.16em]">
             {product.badge}
           </span>
         )}
