@@ -427,22 +427,21 @@ export default function Storefront({ initialFilters }: { initialFilters: Catalog
           <div className="mt-8 flex flex-col gap-4 border-y border-black/10 py-4 xl:flex-row xl:items-center xl:justify-between">
             <div role="group" aria-label="Filter by scent family" className="flex min-w-0 flex-wrap gap-2 xl:flex-1">
               {scentFamilies.map((family) => (
-                <a
+                <button
                   key={family}
-                  href={`/?family=${encodeURIComponent(family)}#bestsellers`}
-                  aria-current={activeFamily === family && !wishlistOpen ? "true" : undefined}
+                  type="button"
+                  aria-pressed={activeFamily === family && !wishlistOpen}
                   aria-controls="fragrance-results"
-                  onClick={(event) => { event.preventDefault(); selectFamily(family); }}
+                  onClick={() => selectFamily(family)}
                   className={`shrink-0 whitespace-nowrap px-4 py-2 text-[9px] uppercase tracking-[0.13em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zarq-gold ${
                     activeFamily === family && !wishlistOpen ? "bg-zarq-black text-white" : "border border-black/10 text-black/60 hover:border-zarq-gold"
                   }`}
                 >
                   {family} ({family === "All scents" ? products.length : products.filter((product) => product.family === family).length})
-                </a>
+                </button>
               ))}
             </div>
-            <form action="/#bestsellers" method="get" onSubmit={(event) => { event.preventDefault(); setWishlistOpen(false); }} className="flex min-w-0 flex-wrap gap-2 lg:shrink-0">
-              <input type="hidden" name="family" value={activeFamily} />
+            <div role="search" aria-label="Filter fragrances" className="flex min-w-0 flex-wrap gap-2 lg:shrink-0">
               <label className="relative min-w-[140px] flex-1 lg:w-[200px]">
                 <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-black/40" />
                 <input
@@ -471,15 +470,15 @@ export default function Storefront({ initialFilters }: { initialFilters: Catalog
                   <option value="price-high">Price: high to low</option>
                 </>}
               </select>
-              <button type="submit" className="h-9 bg-zarq-black px-4 text-[9px] font-semibold uppercase tracking-[0.12em] text-white hover:bg-zarq-gold">Apply</button>
-            </form>
+              <button type="button" onClick={() => setWishlistOpen(false)} className="h-9 bg-zarq-black px-4 text-[9px] font-semibold uppercase tracking-[0.12em] text-white hover:bg-zarq-gold">Apply</button>
+            </div>
           </div>
           <div className="mt-4 flex items-center justify-between gap-4">
             <p role="status" className="text-[10px] text-black/50">
               {displayProducts.length} {displayProducts.length === 1 ? "fragrance" : "fragrances"}{wishlistOpen ? " saved" : activeFamily !== "All scents" ? ` in ${activeFamily}` : " found"}
             </p>
             {!wishlistOpen && hasActiveFilters && (
-              <a href="/#bestsellers" onClick={(event) => { event.preventDefault(); clearFilters(); }} className="text-[9px] font-semibold uppercase tracking-[0.12em] underline underline-offset-4">Clear filters</a>
+              <button type="button" onClick={clearFilters} className="text-[9px] font-semibold uppercase tracking-[0.12em] underline underline-offset-4">Clear filters</button>
             )}
           </div>
           <div id="fragrance-results">
@@ -494,7 +493,7 @@ export default function Storefront({ initialFilters }: { initialFilters: Catalog
             <div className="py-20 text-center">
               <p className="serif text-3xl">{wishlistOpen ? "Your wishlist is waiting." : "No scents found."}</p>
               <p className="mt-2 text-xs text-black/50">{wishlistOpen ? "Tap the heart on a fragrance to save it here." : "Try a different search, brand or scent family."}</p>
-              {!wishlistOpen && <a href="/#bestsellers" onClick={(event) => { event.preventDefault(); clearFilters(); }} className="mt-5 inline-block text-[9px] font-semibold uppercase tracking-[0.15em] underline underline-offset-4">Show all fragrances</a>}
+              {!wishlistOpen && <button type="button" onClick={clearFilters} className="mt-5 inline-block text-[9px] font-semibold uppercase tracking-[0.15em] underline underline-offset-4">Show all fragrances</button>}
               {wishlistOpen && <button onClick={() => setWishlistOpen(false)} className="mt-5 text-[9px] font-semibold uppercase tracking-[0.15em] underline underline-offset-4">Explore fragrances</button>}
             </div>
           )}

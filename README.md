@@ -17,7 +17,7 @@ The confirmed range is Rasasi Hawas Ice, Rasasi Hawas Diva, Lattafa Khamrah, and
 
 Selling sizes, selling format (decants or full bottles), prices and availability have not been supplied. Each product therefore has an empty `sizes` array and displays “Enquire for price” with scent details and wishlist support. No sample price is presented as a real price. Add confirmed `{ ml, price }` entries to enable the existing size selection and cart controls. Confirm the selling format and update the size labels before enabling purchases. Price sorting appears once prices exist; name and brand sorting are always available.
 
-The catalog supports scent family, brand, multi-word search, and sorting. Category links and the Apply form also work without client JavaScript, using URL parameters (`family`, `brand`, `search`, `sort`). Clear filters restores the full collection and Featured order. Run `npm run test:catalog` to check filtering and sorting.
+The catalog supports scent family, brand, multi-word search, and sorting. Filter controls update the product results in place without navigating or submitting a page request. URL parameters (`family`, `brand`, `search`, `sort`) can still set the initial selection when opening a shared link. Clear filters restores the full collection and Featured order. Hover over “Scent notes & details” for a preview, or click / use Enter to keep it open. Run `npm run test:catalog` to check filtering and sorting.
 
 Angled product images are illustrative AI-generated views based on the owner's supplied hero artwork. Generation prompts and source references are recorded in `docs/product-content-sources.md` and `docs/product-image-prompts.json`. Replace these with verified product photographs when available.
 
