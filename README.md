@@ -11,6 +11,8 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). Run `npm run typecheck` and `npm run build` to validate the app.
 
+Local development also supports `http://127.0.0.1:3000`. Its hostname is explicitly listed in `allowedDevOrigins` so Next.js can load its development runtime and hydrate interactive controls. Restart the dev server after changing this setting. If the page renders but buttons do nothing, check the browser console and `.next/dev/logs/next-development.log` for blocked development requests.
+
 ## Product collection
 
 The confirmed range is Rasasi Hawas Ice, Rasasi Hawas Diva, Lattafa Khamrah, and Armaf Odyssey Marshmallow. Product notes, descriptions, imagery and collection filters live in `lib/products.ts`.
