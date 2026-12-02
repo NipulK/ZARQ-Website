@@ -15,7 +15,9 @@ Open [http://localhost:3000](http://localhost:3000). Run `npm run typecheck` and
 
 The confirmed range is Rasasi Hawas Ice, Rasasi Hawas Diva, Lattafa Khamrah, and Armaf Odyssey Marshmallow. Product notes, descriptions, imagery and collection filters live in `lib/products.ts`.
 
-Selling sizes, selling format (decants or full bottles), prices and availability have not been supplied. Each product therefore has an empty `sizes` array and displays “Enquire for price” with scent details and wishlist support. No sample price is presented as a real price. Add confirmed `{ ml, price }` entries to enable the existing size selection and cart controls. Confirm the selling format and update the size labels before enabling purchases. Price sorting stays disabled until prices exist.
+Selling sizes, selling format (decants or full bottles), prices and availability have not been supplied. Each product therefore has an empty `sizes` array and displays “Enquire for price” with scent details and wishlist support. No sample price is presented as a real price. Add confirmed `{ ml, price }` entries to enable the existing size selection and cart controls. Confirm the selling format and update the size labels before enabling purchases. Price sorting appears once prices exist; name and brand sorting are always available.
+
+The catalog supports scent family, brand, multi-word search, and sorting. Category links and the Apply form also work without client JavaScript, using URL parameters (`family`, `brand`, `search`, `sort`). Clear filters restores the full collection and Featured order. Run `npm run test:catalog` to check filtering and sorting.
 
 Angled product images are illustrative AI-generated views based on the owner's supplied hero artwork. Generation prompts and source references are recorded in `docs/product-content-sources.md` and `docs/product-image-prompts.json`. Replace these with verified product photographs when available.
 
