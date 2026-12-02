@@ -84,6 +84,9 @@ function ProductCard({
   onWish: (id: string) => void;
 }) {
   const [size, setSize] = useState(product.sizes[1] ?? product.sizes[0]);
+  const [detailsHovered, setDetailsHovered] = useState(false);
+  const [detailsPinned, setDetailsPinned] = useState(false);
+  const detailsOpen = detailsHovered || detailsPinned;
   return (
     <article className="product-card group min-w-0">
       <div className="relative aspect-[0.84] overflow-hidden bg-[#eee8df]">
@@ -142,13 +145,31 @@ function ProductCard({
             <ShoppingBag size={15} strokeWidth={1.5} />
           </button>
         </div> : (
-          <details className="mt-4 border-t border-black/10 pt-3">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-[9px] font-semibold uppercase tracking-[0.12em] hover:text-zarq-gold">
-              Scent notes & details <ChevronDown size={13} className="shrink-0" />
+          <details
+            open={detailsOpen}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") setDetailsHovered(true);
+            }}
+            onPointerLeave={() => setDetailsHovered(false)}
+            className="mt-4 border-t border-black/10 pt-3"
+          >
+            <summary
+              onClick={(event) => {
+                event.preventDefault();
+                setDetailsPinned(!detailsPinned);
+                setDetailsHovered(false);
+              }}
+              aria-expanded={detailsOpen}
+              aria-controls={`scent-details-${product.id}`}
+              className="flex cursor-pointer list-none items-center justify-between gap-2 text-[9px] font-semibold uppercase tracking-[0.12em] hover:text-zarq-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zarq-gold"
+            >
+              Scent notes & details <ChevronDown size={13} className={`shrink-0 transition-transform ${detailsOpen ? "rotate-180" : ""}`} />
             </summary>
+            <div id={`scent-details-${product.id}`}>
             <p className="mt-3 text-[11px] leading-6 text-black/60">{product.description}</p>
             <p className="mt-2 text-[9px] leading-5 text-zarq-gold">{product.wear}</p>
             <p className="mt-3 text-[9px] leading-5 text-black/50">Selling sizes and prices will be shared soon. Save this fragrance to your wishlist to find it again.</p>
+            </div>
           </details>
         )}
       </div>
