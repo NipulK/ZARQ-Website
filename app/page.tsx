@@ -411,8 +411,8 @@ export default function Home() {
               <button onClick={() => setWishlistOpen(false)} className="w-fit text-[9px] font-semibold uppercase tracking-[0.15em] underline underline-offset-4">Back to collection</button>
             )}
           </div>
-          <div className="mt-8 flex flex-col gap-4 border-y border-black/10 py-4 lg:flex-row lg:items-center lg:justify-between">
-            <div role="group" aria-label="Filter by scent family" className="flex min-w-0 gap-2 overflow-x-auto pb-1 lg:flex-1">
+          <div className="mt-8 flex flex-col gap-4 border-y border-black/10 py-4 xl:flex-row xl:items-center xl:justify-between">
+            <div role="group" aria-label="Filter by scent family" className="flex min-w-0 flex-wrap gap-2 xl:flex-1">
               {scentFamilies.map((family) => (
                 <button
                   key={family}
