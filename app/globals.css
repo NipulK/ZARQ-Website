@@ -88,6 +88,18 @@ button {
   scrollbar-width: none;
 }
 
+.scent-details-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 700ms cubic-bezier(0.2, 0.75, 0.25, 1), opacity 550ms ease;
+}
+
+.scent-details-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
