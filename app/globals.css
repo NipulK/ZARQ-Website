@@ -63,22 +63,17 @@ button {
 }
 
 .product-card {
-  transition: transform 450ms ease, box-shadow 450ms ease;
+  align-self: start;
+  background: var(--ivory);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .product-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 30px -18px rgb(9 9 9 / 25%);
-  }
-
   .product-card:hover .product-image {
     transform: scale(1.055);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .product-card:hover,
   .product-card:hover .product-image {
     transform: none;
   }

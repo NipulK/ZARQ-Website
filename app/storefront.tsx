@@ -150,7 +150,7 @@ function ProductCard({
               if (event.pointerType === "mouse") setDetailsHovered(true);
             }}
             onPointerLeave={() => setDetailsHovered(false)}
-            className="mt-4 border-t border-black/10 pt-3"
+            className="mt-4 pt-3"
           >
             <button
               type="button"
