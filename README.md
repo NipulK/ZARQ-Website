@@ -17,7 +17,9 @@ Local development also supports `http://127.0.0.1:3000`. Its hostname is explici
 
 The confirmed range is Rasasi Hawas Ice, Rasasi Hawas Diva, Lattafa Khamrah, and Armaf Odyssey Marshmallow. Product notes, descriptions, imagery and collection filters live in `lib/products.ts`.
 
-Selling sizes, selling format (decants or full bottles), prices and availability have not been supplied. Each product therefore has an empty `sizes` array and displays “Enquire for price” with scent details and wishlist support. No sample price is presented as a real price. Add confirmed `{ ml, price }` entries to enable the existing size selection and cart controls. Confirm the selling format and update the size labels before enabling purchases. Price sorting appears once prices exist; name and brand sorting are always available.
+All four fragrances are sold in 5 ml and 10 ml decant bottles. Prices have not yet been supplied, so each product has an empty priced `sizes` array and displays “Enquire for price”. Add confirmed `{ ml, price }` entries for 5 ml and 10 ml to enable size selection and cart controls. Price sorting appears once prices exist; name and brand sorting are always available.
+
+Each product page includes a selectable decant gallery with front, atomizer, and overhead views, plus the original fragrance bottle for reference. Images in `public/images/decants/` are AI-generated packaging illustrations, not verified photographs of the final bottles. Prompts are recorded in `docs/decant-image-prompts.json`.
 
 The catalog supports scent family, brand, multi-word search, and sorting. Filter controls update the product results in place without navigating or submitting a page request. URL parameters (`family`, `brand`, `search`, `sort`) can still set the initial selection when opening a shared link. Clear filters restores the full collection and Featured order. Hover over “Scent notes & details” for a preview, or click / use Enter to keep it open. Run `npm run test:catalog` to check filtering and sorting.
 

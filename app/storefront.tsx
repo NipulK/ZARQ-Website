@@ -119,6 +119,7 @@ function ProductCard({
           <p className="whitespace-nowrap pt-1 text-[11px] font-medium">{size ? lkr(size.price) : "Enquire for price"}</p>
         </div>
         <p className="mt-1.5 text-[10px] text-black/50">{product.notes}</p>
+        <p className="mt-2 text-[9px] font-medium uppercase tracking-[0.1em] text-zarq-gold">5 ml &amp; 10 ml decants</p>
         {size ? <div className="mt-4 flex items-center gap-2">
           <label className="sr-only" htmlFor={`size-${product.id}`}>Decant size</label>
           <div className="relative flex-1">
@@ -176,7 +177,7 @@ function ProductCard({
             <div className="min-h-0 overflow-hidden">
             <p className="mt-3 text-[11px] leading-6 text-black/60">{product.description}</p>
             <p className="mt-2 text-[9px] leading-5 text-zarq-gold">{product.wear}</p>
-            <p className="mt-3 text-[9px] leading-5 text-black/50">Selling sizes and prices will be shared soon. Save this fragrance to your wishlist to find it again.</p>
+            <p className="mt-3 text-[9px] leading-5 text-black/50">Available in 5 ml and 10 ml decant bottles. Prices coming soon. Save this fragrance to your wishlist to find it again.</p>
             </div>
             </div>
           </div>
@@ -427,7 +428,7 @@ export default function Storefront({ initialFilters }: { initialFilters: Catalog
             <SectionHeading
               eyebrow={wishlistOpen ? "Saved just for you" : "Meet the collection"}
               title={wishlistOpen ? "Your wishlist." : "Four ways to make it yours."}
-              description={wishlistOpen ? "The scents you have saved for a little later." : "Discover the notes, mood and character of each fragrance. Selling sizes and prices will be shared soon."}
+              description={wishlistOpen ? "The scents you have saved for a little later." : "Discover your fragrance in 5 ml and 10 ml decant bottles. Explore the notes, mood and character of every scent."}
             />
             {wishlistOpen && (
               <button onClick={() => setWishlistOpen(false)} className="w-fit text-[9px] font-semibold uppercase tracking-[0.15em] underline underline-offset-4">Back to collection</button>
@@ -553,7 +554,7 @@ export default function Storefront({ initialFilters }: { initialFilters: Catalog
           <div className="max-w-[460px]">
             <p className="eyebrow">A note from us</p>
             <h2 className="serif mt-3 text-4xl">Stay close to your next scent.</h2>
-            <p className="mt-3 text-xs leading-6 text-black/55">Follow the collection for fragrance notes and future updates on sizes and pricing.</p>
+            <p className="mt-3 text-xs leading-6 text-black/55">Follow the collection for fragrance notes and updates on decant pricing.</p>
           </div>
           <form
             onSubmit={(event) => {
@@ -597,7 +598,7 @@ export default function Storefront({ initialFilters }: { initialFilters: Catalog
         </div>
         <div className="mx-auto flex max-w-[1320px] flex-col justify-between gap-2 pt-5 text-[8px] tracking-[0.08em] text-white/40 sm:flex-row">
           <span>© 2026 ZARQ. All rights reserved.</span>
-          <span>Rasasi · Lattafa · Armaf · Sizes and pricing coming soon</span>
+          <span>5 ml & 10 ml decants · Prices coming soon</span>
         </div>
       </footer>
 
