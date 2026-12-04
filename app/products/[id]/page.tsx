@@ -35,7 +35,7 @@ export default async function ProductPage({ params }: Props) {
           <a href="/#bestsellers" className="hover:text-zarq-gold">Collection</a><span aria-hidden="true">/</span><span aria-current="page">{product.name}</span>
         </nav>
         <article className="grid items-start gap-8 md:grid-cols-2 md:gap-12 lg:gap-20">
-          <ProductGallery name={product.name} brand={product.brand} image={product.image} decantImage={product.decantImage} />
+          <ProductGallery id={product.id} name={product.name} brand={product.brand} image={product.image} decantImage={product.decantImage} />
           <div className="py-2 md:py-6">
             <p className="eyebrow">{product.brand}</p>
             <h1 className="serif mt-4 text-5xl leading-[1.02] sm:text-6xl">{product.name}</h1>

@@ -17,3 +17,8 @@ The original hero and landscape collection image were supplied by the owner and 
 ## Decant gallery
 
 The decant gallery uses AI-generated packaging illustrations for each fragrance. Each asset contains front, atomizer and overhead views of 5 ml and 10 ml bottles. The gallery presents each view separately and includes the original fragrance image as a reference. These are illustrative packaging concepts; final bottle appearance has not been supplied. Full prompts and output paths are recorded in `decant-image-prompts.json`. Generated using the built-in image generation tool.
+
+
+### Branded decant artwork update — 5 December 2026
+
+The owner supplied four new 1122 × 1402 PNG collages, one per fragrance. These replace the earlier horizontal images in the active product galleries. The complete supplied files are preserved as `public/images/decants/*-branded-views.png`; the gallery renders the individual panels using display regions in `lib/decant-gallery.ts`. Original fragrance bottle references remain unchanged. Source-to-product mappings are recorded in `decant-supplied-images.json`.
