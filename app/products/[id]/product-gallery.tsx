@@ -36,7 +36,7 @@ export default function ProductGallery({ id, name, brand, image, decantImage }: 
     <figure className="min-w-0">
       <div id={galleryId} className="relative w-full overflow-hidden bg-[#eee8df]" style={{ aspectRatio: panel ? `${panel.width} / ${panel.height}` : "4 / 5" }}>
         {selected === 0 ? (
-          <img key="original" src={image} alt={`${name} by ${brand} — original fragrance bottle for reference`} className="product-page-enter block h-full w-full object-contain" />
+          <img key="original" src={image} alt={`${name} by ${brand} — original fragrance bottle for reference`} width={1100} height={1375} fetchPriority="high" className="product-page-enter block h-full w-full object-contain" />
         ) : (
           <div key={selected} className="product-page-enter relative h-full overflow-hidden">
             <DecantView src={decantImage} panel={panel!} alt={`${name} 5 ml and 10 ml decant bottles — ${views[selected].toLowerCase()}`} priority />
@@ -49,7 +49,7 @@ export default function ProductGallery({ id, name, brand, image, decantImage }: 
       <div role="group" aria-label={`${name} bottle views`} className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
         {views.map((view, index) => (
           <button key={view} type="button" aria-label={`Show ${view.toLowerCase()}`} aria-pressed={selected === index} aria-controls={galleryId} onClick={() => setSelected(index)} className={`min-w-0 border p-1 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zarq-gold ${selected === index ? "border-zarq-gold" : "border-black/10 hover:border-zarq-gold/60"}`}>
-            <span className="relative block aspect-square overflow-hidden bg-[#eee8df]">
+            <span className="relative block aspect-[4/5] overflow-hidden bg-[#eee8df]">
               {index === 0 ? <img src={image} alt="" className="h-full w-full object-contain" /> : <DecantView src={decantImage} panel={decantPanels[id][index - 1]} alt="" />}
             </span>
             <span className="mt-2 block pb-1 text-[8px] leading-4 text-black/60 sm:text-[9px]">{view}</span>
