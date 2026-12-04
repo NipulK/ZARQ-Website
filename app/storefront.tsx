@@ -15,9 +15,10 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { brands, collections, products, scentFamilies, type FragranceProduct } from "@/lib/products";
 import { createWhatsAppOrderUrl } from "@/lib/checkout";
+import ContactLinks from "./contact-links";
 import { filterCatalog, type CatalogFilters } from "@/lib/catalog";
 
 type CartLine = {
@@ -198,8 +199,16 @@ export default function Storefront({ initialFilters }: { initialFilters: Catalog
   const [wishlistOpen, setWishlistOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notice, setNotice] = useState("");
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const family = params.get("family");
+    const brand = params.get("brand");
+    const requestedSort = params.get("sort");
+    if (family && scentFamilies.includes(family)) setActiveFamily(family);
+    if (brand && products.some((product) => product.brand === brand)) setActiveBrand(brand);
+    if (params.has("search")) setSearch(params.get("search") ?? "");
+    if (requestedSort && ["featured", "name-asc", "name-desc", "brand", "price-low", "price-high"].includes(requestedSort)) setSort(requestedSort);
+  }, []);
 
   const selectFamily = (family: string) => {
     setWishlistOpen(false);
@@ -556,19 +565,7 @@ export default function Storefront({ initialFilters }: { initialFilters: Catalog
             <h2 className="serif mt-3 text-4xl">Stay close to your next scent.</h2>
             <p className="mt-3 text-xs leading-6 text-black/55">Follow the collection for fragrance notes and updates on decant pricing.</p>
           </div>
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              if (email.includes("@")) setSubscribed(true);
-            }}
-            className="flex w-full max-w-[430px] border-b border-black/35 pb-2"
-          >
-            <label htmlFor="newsletter-email" className="sr-only">Email address</label>
-            <input id="newsletter-email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Your email address" className="min-w-0 flex-1 bg-transparent py-2 text-xs outline-none placeholder:text-black/40" />
-            <button type="submit" className="flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.12em] hover:text-zarq-gold">
-              {subscribed ? <><Check size={15} /> You&apos;re on the list</> : <>Sign me up <ArrowRight size={14} /></>}
-            </button>
-          </form>
+          <ContactLinks />
         </div>
       </section>
 
@@ -592,8 +589,8 @@ export default function Storefront({ initialFilters }: { initialFilters: Catalog
           </div>
           <div>
             <p className="text-[9px] font-semibold uppercase tracking-[0.17em] text-zarq-champagne">Say hello</p>
-            <p className="mt-4 text-[10px] leading-6 text-white/60">Colombo, Sri Lanka<br />hello@zarq.lk</p>
-            <a href="https://wa.me/" target="_blank" rel="noreferrer" className="mt-3 inline-block text-[9px] uppercase tracking-[0.12em] text-white underline underline-offset-4 hover:text-zarq-champagne">Message us on WhatsApp</a>
+            <p className="mb-4 mt-4 text-[10px] leading-6 text-white/60">Colombo, Sri Lanka</p>
+            <ContactLinks light />
           </div>
         </div>
         <div className="mx-auto flex max-w-[1320px] flex-col justify-between gap-2 pt-5 text-[8px] tracking-[0.08em] text-white/40 sm:flex-row">

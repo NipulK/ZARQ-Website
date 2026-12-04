@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { decantSizes, products } from "@/lib/products";
 import ProductGallery from "./product-gallery";
+import ContactLinks from "@/app/contact-links";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -62,6 +63,10 @@ export default async function ProductPage({ params }: Props) {
               <h2 id="availability-heading" className="serif text-3xl">Sizes & pricing</h2>
               {product.sizes.length ? <ul className="mt-3 space-y-2 text-sm text-black/60">{product.sizes.map((size) => <li key={size.ml}>{size.ml} ml — {new Intl.NumberFormat("en-LK", { style: "currency", currency: "LKR", maximumFractionDigits: 0 }).format(size.price)}</li>)}</ul> : <p className="mt-3 text-sm leading-7 text-black/60">Available in 5 ml and 10 ml decant bottles. Prices will be shared soon.</p>}
               <a href="/#bestsellers" className="mt-6 inline-flex items-center gap-4 bg-zarq-black px-5 py-3 text-[10px] uppercase tracking-[0.12em] text-white transition-colors hover:bg-zarq-gold">Explore the collection<ArrowUpRight size={14} /></a>
+            </section>
+            <section className="mt-8 border-t border-black/10 pt-6" aria-labelledby="contact-heading">
+              <h2 id="contact-heading" className="serif mb-4 text-3xl">Get in touch</h2>
+              <ContactLinks productName={product.name} />
             </section>
           </div>
         </article>

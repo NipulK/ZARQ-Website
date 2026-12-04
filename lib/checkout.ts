@@ -1,4 +1,5 @@
 import type { FragranceProduct } from "@/lib/products";
+import { whatsappNumber } from "@/lib/contact";
 
 export type OrderLine = {
   product: FragranceProduct;
@@ -8,7 +9,7 @@ export type OrderLine = {
 };
 
 export function createWhatsAppOrderUrl(lines: OrderLine[], total: number) {
-  const phone = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") ?? "";
+  const phone = whatsappNumber;
   const formatPrice = (amount: number) =>
     new Intl.NumberFormat("en-LK", {
       style: "currency",
