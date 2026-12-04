@@ -56,7 +56,6 @@ export default function ProductGallery({ id, name, brand, image, decantImage }: 
           </button>
         ))}
       </div>
-      {selected === 0 && <a href={image} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-[10px] text-black/60 underline underline-offset-4 hover:text-zarq-gold">View full-size original fragrance ↗</a>}
       <figcaption className="mt-3 text-[10px] leading-5 text-black/45">Illustrative decant packaging. Bottle appearance may vary. Original fragrance bottle shown for reference.</figcaption>
       <p role="status" aria-live="polite" className="sr-only">{views[selected]} selected for {name}.</p>
     </figure>
