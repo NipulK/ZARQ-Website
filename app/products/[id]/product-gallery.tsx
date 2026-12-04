@@ -34,7 +34,7 @@ export default function ProductGallery({ id, name, brand, image, decantImage }: 
 
   return (
     <figure className="min-w-0">
-      <div id={galleryId} className="relative w-full overflow-hidden bg-[#eee8df]" style={{ aspectRatio: panel ? `${panel.width} / ${panel.height}` : "4 / 5" }}>
+      <div id={galleryId} className="relative aspect-[4/5] w-full overflow-hidden bg-[#eee8df]">
         {selected === 0 ? (
           <img key="original" src={image} alt={`${name} by ${brand} — original fragrance bottle for reference`} width={1100} height={1375} fetchPriority="high" className="product-page-enter block h-full w-full object-contain" />
         ) : (
