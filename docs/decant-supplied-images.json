@@ -1,0 +1,42 @@
+[
+  {
+    "product": "khamrah",
+    "source": "ChatGPT Image Dec 5, 2026, 02_57_26 AM.png",
+    "output": "public/images/decants/khamrah-branded-views.png",
+    "dimensions": {
+      "width": 1122,
+      "height": 1402
+    },
+    "layout": "front across top; atomizer bottom left; overhead bottom right"
+  },
+  {
+    "product": "hawas-ice",
+    "source": "ChatGPT Image Dec 5, 2026, 02_57_38 AM.png",
+    "output": "public/images/decants/hawas-ice-branded-views.png",
+    "dimensions": {
+      "width": 1122,
+      "height": 1402
+    },
+    "layout": "front across top; atomizer bottom left; overhead bottom right"
+  },
+  {
+    "product": "hawas-diva",
+    "source": "ChatGPT Image Dec 5, 2026, 02_59_22 AM.png",
+    "output": "public/images/decants/hawas-diva-branded-views.png",
+    "dimensions": {
+      "width": 1122,
+      "height": 1402
+    },
+    "layout": "front across top; atomizer bottom left; overhead bottom right"
+  },
+  {
+    "product": "odyssey-marshmallow",
+    "source": "ChatGPT Image Dec 5, 2026, 02_59_29 AM.png",
+    "output": "public/images/decants/odyssey-marshmallow-branded-views.png",
+    "dimensions": {
+      "width": 1122,
+      "height": 1402
+    },
+    "layout": "front across top; atomizer bottom left; overhead bottom right"
+  }
+]
